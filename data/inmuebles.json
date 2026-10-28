@@ -1,5 +1,81 @@
 [
  {
+  "id": "piso-terraza-playa-poblenou",
+  "carpeta": "poblenou-playa",
+  "fotos": 20,
+  "operacion": "alquiler",
+  "modalidad": "Alquiler temporal",
+  "estado": "disponible",
+  "titulo": "Piso con terraza junto a la playa en Poblenou",
+  "barrio": "Diagonal Mar i el Front Marítim del Poblenou",
+  "distrito": "Sant Martí",
+  "mapa": [
+   41.4078,
+   2.2105
+  ],
+  "superficie": 77,
+  "habitaciones": 2,
+  "banos": "1",
+  "resumen": "A 5 minutos a pie de la playa de la Nova Mar Bella, con terraza privada, vistas al mar y dos habitaciones dobles. Amueblado y equipado.",
+  "descripcion": [
+   "Piso amueblado y equipado en Poblenou, a solo 5 minutos a pie de la playa de la Nova Mar Bella y a pocos pasos del paseo marítimo. Una ubicación ideal para vivir junto al mar sin renunciar a los servicios de la ciudad.",
+   "El salón-comedor es amplio y luminoso, con salida a una terraza privada con vistas a un tranquilo patio de manzana y al Mediterráneo de fondo: perfecta para desayunar al aire libre o relajarse al final del día.",
+   "La cocina es independiente, con todos los electrodomésticos, menaje completo y una zona de comedor de diario. Las dos habitaciones son dobles, con armario, y comparten un baño completo con ducha. Cuenta con aire acondicionado, calefacción y fibra óptica de 600 Mb.",
+   "Poblenou combina su carácter residencial con una amplia oferta de restaurantes, comercios, gimnasios y zonas verdes, y está junto al distrito tecnológico 22@. El metro Selva de Mar (L4) está a unos 7 minutos a pie.",
+   "Pensado para estancias temporales de profesionales, parejas o personas que comparten vivienda. Se admiten mascotas con suplemento. El precio se ajusta a las fechas de entrada y salida; los suministros y la limpieza final no están incluidos."
+  ],
+  "caracteristicas": [
+   "77 m²",
+   "2 habitaciones dobles",
+   "1 baño completo con ducha",
+   "3.ª planta con ascensor",
+   "Terraza privada",
+   "Vistas al mar",
+   "Patio de manzana tranquilo",
+   "A 5 minutos de la playa"
+  ],
+  "equipamiento": [
+   "Totalmente amueblado",
+   "Cocina equipada con menaje completo",
+   "Comedor de diario en la cocina",
+   "Aire acondicionado",
+   "Calefacción",
+   "Fibra óptica de 600 Mb",
+   "Armarios en las dos habitaciones",
+   "Se admiten mascotas"
+  ],
+  "planos": [],
+  "alts": [
+   "Salón con salida a la terraza",
+   "Terraza con vistas al patio de manzana",
+   "Salón",
+   "Salón comedor",
+   "Comedor",
+   "Comedor y recibidor",
+   "Cocina equipada",
+   "Cocina con comedor de diario",
+   "Dormitorio principal",
+   "Dormitorio principal con armario",
+   "Dormitorio principal",
+   "Segundo dormitorio",
+   "Segundo dormitorio",
+   "Baño con ducha",
+   "Baño completo",
+   "Terraza privada",
+   "Vistas al patio de manzana y al mar",
+   "Pasillo distribuidor",
+   "Pasillo",
+   "Recibidor"
+  ],
+  "galeria": [
+   0,
+   1,
+   6,
+   8,
+   13
+  ]
+ },
+ {
   "id": "piso-obra-nueva-poblenou-22",
   "carpeta": "poblenou",
   "fotos": 18,
