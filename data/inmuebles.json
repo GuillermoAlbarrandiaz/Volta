@@ -1,5 +1,72 @@
 [
  {
+  "id": "piso-1-habitacion-placa-catalunya",
+  "carpeta": "comtal",
+  "fotos": 14,
+  "operacion": "alquiler",
+  "modalidad": "Alquiler temporal",
+  "estado": "disponible",
+  "titulo": "Piso de 1 habitación junto a Plaça Catalunya",
+  "barrio": "Sant Pere, Santa Caterina i la Ribera",
+  "distrito": "Ciutat Vella",
+  "mapa": [
+   41.3864,
+   2.1737
+  ],
+  "superficie": null,
+  "habitaciones": 1,
+  "banos": "1",
+  "resumen": "A dos minutos a pie de Plaça Catalunya, con dormitorio doble independiente, balcón y vigas de madera. Amueblado y equipado.",
+  "descripcion": [
+   "Apartamento con una habitación doble en pleno centro de Barcelona, en el Carrer Comtal, a dos minutos a pie de Plaça Catalunya. Una ubicación excepcional para disfrutar de la ciudad con todos los servicios y conexiones a pocos pasos.",
+   "El salón, con techos altos y vigas de madera, se abre a un balcón con vistas a una calle tranquila del centro histórico. La distribución separa bien la zona de día del dormitorio, que es independiente y aporta privacidad y comodidad.",
+   "La cocina está totalmente equipada, con todos los electrodomésticos y menaje completo. El baño es completo, con plato de ducha. Cuenta con aire acondicionado e internet de alta velocidad, y la finca tiene ascensor.",
+   "Está a pocos pasos de Portal de l'Àngel, Passeig de Gràcia, Rambla de Catalunya y el Barri Gòtic, rodeado de restaurantes, comercios, supermercados y gimnasios. Tiene metro, tren, FGC, autobuses y Aerobús muy cerca, con conexión directa al aeropuerto.",
+   "Pensado para una persona o una pareja que busca una estancia de media duración, con contrato de alquiler temporal de 1 a 11 meses. Se admiten mascotas con suplemento. El precio se ajusta a las fechas de entrada y salida; los suministros y la limpieza final no están incluidos."
+  ],
+  "caracteristicas": [
+   "1 habitación doble independiente",
+   "1 baño completo con ducha",
+   "Finca con ascensor",
+   "Balcón a la calle",
+   "Techos altos con vigas de madera",
+   "A 2 minutos de Plaça Catalunya",
+   "Contrato de 1 a 11 meses"
+  ],
+  "equipamiento": [
+   "Totalmente amueblado",
+   "Cocina equipada con menaje completo",
+   "Lavadora",
+   "Aire acondicionado",
+   "Internet de alta velocidad",
+   "Se admiten mascotas"
+  ],
+  "planos": [],
+  "alts": [
+   "Salón con balcón y vigas de madera",
+   "Salón con cocina abierta",
+   "Salón y cocina",
+   "Salón comedor",
+   "Cocina equipada",
+   "Barra de la cocina",
+   "Balcón a la calle",
+   "Vistas desde el balcón",
+   "Dormitorio con pared de ladrillo",
+   "Dormitorio con armario",
+   "Dormitorio",
+   "Baño con ducha",
+   "Baño completo",
+   "Pasillo"
+  ],
+  "galeria": [
+   0,
+   6,
+   4,
+   8,
+   11
+  ]
+ },
+ {
   "id": "piso-terraza-playa-poblenou",
   "carpeta": "poblenou-playa",
   "fotos": 20,

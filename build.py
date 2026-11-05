@@ -183,7 +183,7 @@ def badge(p):
     return '<span class="badge">En venta</span>'
 
 def meta(p):
-    bits = [f"{p['superficie']} m²", f"{p['habitaciones']} hab."]
+    bits = ([f"{p['superficie']} m²"] if p.get('superficie') else []) + [f"{p['habitaciones']} hab."]
     b = str(p.get('banos') or '')
     if b.isdigit(): bits.append(f"{b} {'baño' if b == '1' else 'baños'}")
     elif b: bits.append(re.sub(r'^1\b', '1 baño', b))
@@ -487,7 +487,7 @@ def ficha(p):
   <div class="gallery">{gal}<button class="all" type="button" data-open="0">Ver las {p['fotos']} fotos</button></div>
   <div class="detail">
     <div>
-      <div class="facts"><div><small>Superficie</small><b>{p['superficie']} m²</b></div><div><small>Habitaciones</small><b>{p['habitaciones']}</b></div>{banos_fact}<div><small>Operación</small><b>{E(op_label)}</b></div></div>
+      <div class="facts">{f"<div><small>Superficie</small><b>{p['superficie']} m²</b></div>" if p.get('superficie') else ''}<div><small>Habitaciones</small><b>{p['habitaciones']}</b></div>{banos_fact}<div><small>Operación</small><b>{E(op_label)}</b></div></div>
       <div class="prose">{''.join(f'<p>{E(x)}</p>' for x in p['descripcion'])}</div>
       <div class="block"><h2>Características</h2><ul class="ticks">{''.join(f'<li>{E(x)}</li>' for x in p['caracteristicas'])}</ul></div>
       {('<div class="block"><h2>Equipamiento</h2><ul class="ticks">' + ''.join(f'<li>{E(x)}</li>' for x in p['equipamiento']) + '</ul></div>') if p.get('equipamiento') else ''}
@@ -507,14 +507,15 @@ def ficha(p):
 <section class="section bg-light tight"><div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.4rem">
   <h2 class="h3">{'Más viviendas en alquiler' if is_rent else 'Más viviendas en venta'}</h2><a class="link" href="{'/alquilar/' if is_rent else '/comprar/'}">Ver catálogo completo</a></div></section>'''
     res = {"@context": "https://schema.org", "@type": "Apartment", "name": p['titulo'], "description": p['resumen'], "url": SITE + path,
-           "image": [SITE + f for f in fotos[:6]], "floorSize": {"@type": "QuantitativeValue", "value": p['superficie'], "unitCode": "MTK"},
+           "image": [SITE + f for f in fotos[:6]],
            "numberOfRooms": p['habitaciones'],
+           **({"floorSize": {"@type": "QuantitativeValue", "value": p['superficie'], "unitCode": "MTK"}} if p.get('superficie') else {}),
            "address": {"@type": "PostalAddress", "addressLocality": "Barcelona", "addressRegion": "Cataluña", "addressCountry": "ES"},
            "containedInPlace": {"@type": "Place", "name": f"{p['barrio']}, {p['distrito']}, Barcelona"}}
     t_seo = f"{p['titulo']} · {p['barrio']} | Volta BCN"
     if len(t_seo) > 65 or p['barrio'].split()[-1].lower() in p['titulo'].lower():
         t_seo = f"{p['titulo']}, Barcelona | Volta BCN"
-    page(path, t_seo, f"{p['resumen']} {p['superficie']} m², {p['habitaciones']} hab. Solicita información.",
+    page(path, t_seo, f"{p['resumen']} " + (f"{p['superficie']} m², " if p.get('superficie') else '') + f"{p['habitaciones']} hab. Solicita información.",
          body, jsonld=[res, breadcrumb_ld(('Alquilar' if is_rent else 'Comprar', '/alquilar/' if is_rent else '/comprar/'), (p['titulo'], path))],
          image=foto(p, 1))
 
