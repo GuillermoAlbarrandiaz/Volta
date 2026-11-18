@@ -1,5 +1,78 @@
 [
  {
+  "id": "piso-2-habitaciones-sagrada-familia",
+  "carpeta": "sagrada-familia",
+  "fotos": 24,
+  "operacion": "alquiler",
+  "modalidad": "Alquiler temporal",
+  "estado": "disponible",
+  "titulo": "Piso de 2 habitaciones en la Sagrada Família",
+  "barrio": "Sagrada Família",
+  "distrito": "Eixample",
+  "mapa": [
+   41.4036,
+   2.1744
+  ],
+  "superficie": 75,
+  "habitaciones": 2,
+  "banos": "1",
+  "resumen": "Piso exterior en tercera planta con ascensor y orientación sur, a pocas calles del templo de Gaudí. Amueblado y equipado.",
+  "descripcion": [
+   "Piso exterior de 75 m² en el barrio de la Sagrada Família, en una tercera planta con ascensor y orientación sur, a pocas calles del templo de Gaudí.",
+   "Dispone de dos dormitorios, un baño y salón-comedor. Se entrega amueblado, con la cocina equipada, aire acondicionado y calefacción de gas.",
+   "Está bien comunicado: tiene cerca el metro (L2 y L5 Sagrada Família), varias líneas de autobús y la Avinguda Gaudí, y llega en pocos minutos a Glòries y al centro del Eixample. Pensado para estancias de media duración."
+  ],
+  "caracteristicas": [
+   "75 m²",
+   "2 dormitorios",
+   "1 baño",
+   "3.ª planta, exterior",
+   "Ascensor",
+   "Orientación sur"
+  ],
+  "equipamiento": [
+   "Totalmente amueblado",
+   "Cocina equipada",
+   "Aire acondicionado",
+   "Calefacción de gas",
+   "Internet de alta velocidad"
+  ],
+  "planos": [],
+  "alts": [
+   "Salón comedor con ventanal",
+   "Salón con vistas",
+   "Comedor",
+   "Sofá del salón",
+   "Salón y recibidor",
+   "Salón y entrada",
+   "Vistas desde el salón",
+   "Cocina equipada",
+   "Cocina con vitrocerámica y horno",
+   "Placa y horno",
+   "Cocina con fregadero",
+   "Fregadero de la cocina",
+   "Lavavajillas",
+   "Lavadora, microondas y frigorífico",
+   "Dormitorio principal",
+   "Dormitorio con armario",
+   "Cama de matrimonio",
+   "Segundo dormitorio con escritorio",
+   "Baño",
+   "Bañera con mampara",
+   "Vestíbulo de la finca",
+   "Ascensor",
+   "Portal de entrada",
+   "Sagrada Família, a pocas calles"
+  ],
+  "galeria": [
+   0,
+   7,
+   14,
+   18,
+   6
+  ]
+ },
+ {
   "id": "piso-1-habitacion-placa-catalunya",
   "carpeta": "comtal",
   "fotos": 14,
