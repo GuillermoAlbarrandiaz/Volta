@@ -18,7 +18,7 @@ EMAIL = 'info@voltabcn.com'
 
 # Google Ads: identificador de la cuenta (AW-…) y etiquetas de cada conversión.
 # Mientras GADS['id'] esté vacío no se carga ninguna etiqueta de Google ni se muestra el banner de cookies.
-GADS = {'id': '', 'labels': {'formulario': '', 'tasador': '', 'whatsapp': '', 'telefono': ''}}
+GADS = {'id': 'AW-18582475358', 'labels': {'formulario': 'jeXwCKK2k9IdEN6k6JxF', 'tasador': 'w_zoCNm3k9IdEN6k6JxF', 'whatsapp': 'a6z8CNy3k9IdEN6k6JxF', 'telefono': 'lcuNCN-3k9IdEN6k6JxF'}}
 YEAR = datetime.date.today().year
 
 E = lambda s: html.escape(str(s), quote=True)
