@@ -15,6 +15,10 @@ TEL = '+34 647 224 442'
 TEL_LINK = 'tel:+34647224442'
 WA_LINK = 'https://wa.me/34647224442'
 EMAIL = 'info@voltabcn.com'
+
+# Google Ads: identificador de la cuenta (AW-…) y etiquetas de cada conversión.
+# Mientras GADS['id'] esté vacío no se carga ninguna etiqueta de Google ni se muestra el banner de cookies.
+GADS = {'id': '', 'labels': {'formulario': '', 'tasador': '', 'whatsapp': '', 'telefono': ''}}
 YEAR = datetime.date.today().year
 
 E = lambda s: html.escape(str(s), quote=True)
@@ -80,9 +84,27 @@ def footer():
       <div><h4>Volta</h4><ul><li><a href="/nosotros/">Nosotros</a></li><li><a href="/opiniones/">Opiniones</a></li><li><a href="/contacto/">Contacto</a></li></ul></div>
     </div>
     <div class="foot-bottom"><span>© {YEAR} Volta BCN · Barcelona</span>
-      <nav aria-label="Legal"><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Política de privacidad</a><a href="/cookies/">Política de cookies</a></nav></div>
+      <nav aria-label="Legal"><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Política de privacidad</a><a href="/cookies/">Política de cookies</a>{'<button type="button" class="linkbtn" data-cookies-open>Configurar cookies</button>' if GADS['id'] else ''}</nav></div>
   </div>
 </footer>'''
+
+def ads_head():
+    """Consent Mode v2 en modo básico: todo denegado hasta que la persona acepta en el banner.
+    La etiqueta de Google (gtag.js) solo se descarga después de aceptar (lo hace volta.js)."""
+    if not GADS['id']:
+        return ''
+    cfg = json.dumps(GADS)
+    return (f"\n<script>window.VOLTA_ADS={cfg};window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}"
+            "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});"
+            "gtag('set','ads_data_redaction',true);</script>")
+
+def cookie_banner():
+    if not GADS['id']:
+        return ''
+    return '''<div class="cookies" id="cookies" role="dialog" aria-live="polite" aria-label="Cookies" hidden>
+  <p>Usamos cookies propias para que la web funcione y, solo si lo aceptas, cookies de Google Ads para medir qué anuncios nos traen contactos. <a href="/cookies/">Más información</a></p>
+  <div class="cookies-btns"><button type="button" class="btn btn-ghost" data-consent="no">Rechazar</button><button type="button" class="btn btn-primary" data-consent="yes">Aceptar</button></div>
+</div>'''
 
 def sin_punto(doc):
     """Quita el punto final de los títulos (h1/h2/h3) de menos de 7 palabras."""
@@ -114,8 +136,8 @@ def page(path, title, desc, body, overlay=False, jsonld=None, image='/assets/img
 <meta name="theme-color" content="#1a1a1a">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/montserrat.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/assets/css/volta.css?v=1793200000">
-{extra_head}{ld}
+<link rel="stylesheet" href="/assets/css/volta.css?v=1793300000">
+{extra_head}{ld}{ads_head()}
 </head>
 <body>
 {header(path, overlay)}
@@ -123,8 +145,9 @@ def page(path, title, desc, body, overlay=False, jsonld=None, image='/assets/img
 {body}
 </main>
 {footer()}
+{cookie_banner()}
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js" defer></script>
-<script src="/assets/js/volta.js?v=1793200000" defer></script>
+<script src="/assets/js/volta.js?v=1793300000" defer></script>
 </body>
 </html>
 '''
@@ -660,12 +683,56 @@ def opiniones():
     page(path, 'Opiniones de propietarios | Volta BCN', f'{len(TESTI)} propietarios cuentan su experiencia con la gestión de Volta en Barcelona.', body,
          jsonld=[breadcrumb_ld(('Opiniones', path))])
 
+LEGAL_EMPRESA = {'razon': 'BCN VOLTA MANAGEMENT S.L.U.', 'cif': 'B65694986', 'domicilio': 'Ronda General Mitre 95, 08022 Barcelona'}
+
+def legal_body(slug):
+    R, C, D = LEGAL_EMPRESA['razon'], LEGAL_EMPRESA['cif'], LEGAL_EMPRESA['domicilio']
+    mail = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
+    if slug == 'aviso-legal':
+        return f"""<h2>Titular de la web</h2>
+<p>En cumplimiento de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI), te informamos de que este sitio web, voltabcn.com, es titularidad de:</p>
+<ul><li>Razón social: {R}</li><li>CIF: {C}</li><li>Domicilio: {D}</li><li>Correo electrónico: {mail}</li><li>Teléfono: {TEL}</li><li>Actividad: gestión de inmuebles, intermediación en alquiler y compraventa de viviendas.</li><li>Asociaciones profesionales: API (Agents de la Propietat Immobiliària) y AICAT (Agents Immobiliaris de Catalunya).</li></ul>
+<h2>Condiciones de uso</h2>
+<p>El acceso a esta web es gratuito e implica la aceptación de estas condiciones. Te comprometes a usarla de forma lícita y a no dañar su funcionamiento ni el de los sistemas de Volta.</p>
+<p>La información sobre inmuebles es orientativa y no constituye una oferta vinculante. Las superficies, características y disponibilidad pueden cambiar; confirma siempre los datos con nuestro equipo. Las valoraciones del tasador online son estimaciones aproximadas y no sustituyen a una tasación oficial.</p>
+<h2>Propiedad intelectual</h2>
+<p>Los textos, fotografías, diseño y logotipos de esta web pertenecen a Volta o se usan con autorización. No se pueden reproducir ni distribuir sin permiso escrito.</p>
+<h2>Responsabilidad</h2>
+<p>Volta no se hace responsable de las interrupciones técnicas ajenas a su control ni del contenido de las webs externas a las que se enlace desde este sitio.</p>
+<h2>Legislación aplicable</h2>
+<p>Estas condiciones se rigen por la legislación española. Para cualquier controversia, las partes se someten a los juzgados y tribunales de Barcelona, salvo que la normativa de consumidores establezca otro fuero.</p>"""
+    if slug == 'privacidad':
+        return f"""<h2>Responsable del tratamiento</h2>
+<p>{R}, con CIF {C} y domicilio en {D}. Contacto: {mail}.</p>
+<h2>Qué datos tratamos y para qué</h2>
+<ul><li>Datos que nos envías en los formularios de contacto, visita, valoración y propietarios: nombre, teléfono, correo electrónico, datos del inmueble y el mensaje.</li><li>Los usamos para responder a tu solicitud, enviarte la información que nos pides, preparar una propuesta y, si llegamos a un acuerdo, gestionar la relación contractual.</li><li>Si aceptas las cookies publicitarias, Google Ads mide de forma agregada qué anuncios generan contactos. Consulta la política de cookies.</li></ul>
+<h2>Base legal</h2>
+<p>Tratamos tus datos con tu consentimiento, que das al enviar el formulario, y, cuando hay una relación contractual o precontractual, para ejecutar ese contrato. Puedes retirar tu consentimiento en cualquier momento.</p>
+<h2>Cuánto tiempo los conservamos</h2>
+<p>Mientras sean necesarios para atender tu solicitud y, si no llegamos a un acuerdo, durante un máximo de dos años. Si eres cliente, durante la relación contractual y los plazos legales posteriores.</p>
+<h2>Con quién los compartimos</h2>
+<p>No vendemos tus datos. Los tratan, solo por cuenta de Volta, los proveedores técnicos que necesitamos: el alojamiento de la web (GitHub), el envío de formularios (EmailJS), el correo electrónico (Google Workspace) y, si das tu consentimiento, la publicidad (Google Ads). Algunos están fuera del Espacio Económico Europeo y se acogen al Marco de Privacidad de Datos UE-EE. UU. o a cláusulas contractuales tipo.</p>
+<h2>Tus derechos</h2>
+<p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a {mail}. Si consideras que no hemos atendido bien tu solicitud, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>"""
+    return f"""<h2>Qué son las cookies</h2>
+<p>Las cookies y tecnologías similares son pequeños archivos que la web guarda en tu navegador para recordar información de tu visita.</p>
+<h2>Qué cookies usamos</h2>
+<table class="tbl"><thead><tr><th>Nombre</th><th>Titular</th><th>Finalidad</th><th>Duración</th></tr></thead><tbody>
+<tr><td>volta_cookies_v1</td><td>Volta</td><td>Técnica: recordar si has aceptado o rechazado las cookies</td><td>Hasta que la borres</td></tr>
+<tr><td>_gcl_au y otras de Google</td><td>Google</td><td>Publicitaria: medir qué anuncios de Google Ads generan contactos. Solo se activan si las aceptas.</td><td>Hasta 90 días</td></tr>
+</tbody></table>
+<p>No usamos cookies para mostrarte publicidad personalizada en otras webs ni cedemos datos a terceros con ese fin.</p>
+<h2>Cómo aceptarlas, rechazarlas o cambiar de opinión</h2>
+<p>Al entrar en la web puedes aceptar o rechazar las cookies publicitarias. Rechazarlas no afecta al funcionamiento de la web. Puedes cambiar tu elección en cualquier momento con el enlace «Configurar cookies» del pie de página, o borrarlas desde la configuración de tu navegador.</p>
+<h2>Más información</h2>
+<p>Para cualquier duda, escríbenos a {mail}. Puedes consultar cómo usa Google los datos en policies.google.com/technologies/partner-sites.</p>"""
+
 def legal(slug, title):
     path = f'/{slug}/'
     body = f'''<section class="page-head"><div class="wrap">{crumbs((title, None))}<h1 class="display">{title}</h1></div></section>
-<section class="section tight"><div class="wrap prose">
-  <!-- TEXTO LEGAL PENDIENTE: sustituir este bloque por el documento facilitado por el asesor legal de Volta. -->
-  <div class="notice"><p>Estamos actualizando este documento.</p><p style="margin:0">Para cualquier consulta sobre el tratamiento de tus datos o sobre esta web, escríbenos a <a href="mailto:{EMAIL}" style="text-decoration:underline">{EMAIL}</a>.</p></div>
+<section class="section tight"><div class="wrap prose legal">
+{legal_body(slug)}
+<p class="small">Última actualización: diciembre de 2026.</p>
 </div></section>'''
     page(path, f'{title} | Volta BCN', f'{title} de Volta BCN.', body, index=False)
 

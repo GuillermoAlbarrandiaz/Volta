@@ -659,3 +659,22 @@ p{color:#262626}
 .langs a[aria-current] span{text-decoration:underline;text-underline-offset:4px}
 .langs .flag{display:block;width:18px;height:12px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
 .mnav .langs .flag{width:28px;height:19px;border-radius:3px}
+
+/* ── Banner de cookies ── */
+.cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:200;max-width:760px;margin:0 auto;background:#1a1a1a;color:#fff;padding:1.1rem 1.3rem;display:flex;gap:1.2rem;align-items:center;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.cookies[hidden]{display:none}
+.cookies p{margin:0;font-size:.88rem;line-height:1.5;color:#e5e5e5}
+.cookies p a{color:#fff;text-decoration:underline}
+.cookies-btns{display:flex;gap:.6rem;flex:none}
+.cookies .btn{padding:.7rem 1.2rem;font-size:.85rem}
+.cookies .btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+.linkbtn:hover{text-decoration:underline}
+@media (max-width:640px){.cookies{flex-direction:column;align-items:stretch}.cookies-btns .btn{flex:1}}
+
+.legal .tbl{width:100%;border-collapse:collapse;margin:0 0 1.4rem;font-size:.92rem}
+.legal .tbl th,.legal .tbl td{text-align:left;padding:.7rem .6rem;border-bottom:1px solid #e5e5e5;vertical-align:top}
+.legal .tbl th{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:#6b7280}
+.legal a{text-decoration:underline}
+@media (max-width:640px){.legal .tbl{font-size:.8rem}.legal .tbl th,.legal .tbl td{padding:.5rem .3rem}}
+.cookies p{text-align:left;-webkit-hyphens:manual;hyphens:manual}

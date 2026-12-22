@@ -106,6 +106,49 @@
     show(0);
   });
 
+
+  /* ── Cookies (Consent Mode v2, modo básico) y conversiones de Google Ads ── */
+  var ADS = window.VOLTA_ADS, CK = 'volta_cookies_v1', adsLoaded = false;
+  function store(v) { try { localStorage.setItem(CK, v); } catch (e) {} }
+  function stored() { try { return localStorage.getItem(CK); } catch (e) { return null; } }
+  function loadAds() {
+    if (!ADS || !ADS.id || adsLoaded) return;
+    adsLoaded = true;
+    gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+    var s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ADS.id;
+    document.head.appendChild(s);
+    gtag('js', new Date()); gtag('config', ADS.id);
+  }
+  window.voltaConversion = function (kind) {
+    if (!adsLoaded || !ADS.labels || !ADS.labels[kind]) return;
+    gtag('event', 'conversion', { send_to: ADS.id + '/' + ADS.labels[kind] });
+  };
+  if (ADS && ADS.id) {
+    var banner = $('#cookies');
+    var choice = stored();
+    if (choice === 'yes') loadAds();
+    else if (choice !== 'no' && banner) banner.hidden = false;
+    $$('[data-consent]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var yes = b.getAttribute('data-consent') === 'yes';
+        store(yes ? 'yes' : 'no');
+        banner.hidden = true;
+        if (yes) loadAds();
+        else if (adsLoaded) gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+      });
+    });
+    $$('[data-cookies-open]').forEach(function (b) { b.addEventListener('click', function () { banner.hidden = false; }); });
+  }
+  /* Clics en WhatsApp y teléfono */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (h.indexOf('wa.me') > -1) window.voltaConversion('whatsapp');
+    else if (h.indexOf('tel:') === 0) window.voltaConversion('telefono');
+  });
+
   /* ── Envío por EmailJS ── */
   function send(params) {
     if (!window.emailjs) return Promise.reject(new Error('EmailJS no disponible'));
@@ -139,6 +182,7 @@
       };
       btn.disabled = true; btn.textContent = T('Enviando…', 'Enviant…', 'Sending…');
       send(p).then(function () {
+        window.voltaConversion('formulario');
         f.reset(); msg(f, T('Gracias, ' + nombre + '. Hemos recibido tu mensaje y te contactaremos lo antes posible.', 'Gràcies, ' + nombre + '. Hem rebut el teu missatge i et contactarem al més aviat possible.', 'Thank you, ' + nombre + '. We have received your message and will get back to you shortly.'));
       }, function () { msg(f, FALLBACK, true); })
         .then(function () { btn.disabled = false; btn.textContent = btn.getAttribute('data-label'); });
@@ -186,7 +230,7 @@
         precio_venta: fmt(sMid) + ' (' + fmt(sMid - 35000) + ' – ' + fmt(sMid + 35000) + ')',
         precio_alquiler: fmt(rMid) + '/mes (' + fmt(rMid - 150) + ' – ' + fmt(rMid + 150) + '/mes)',
         fecha: now(), interes: interes
-      }).then(function () { msg(f, T('Te enviaremos el detalle y nos pondremos en contacto contigo.', "T'enviarem el detall i ens posarem en contacte amb tu.", 'We will send you the details and get in touch with you.')); }, function () { msg(f, FALLBACK, true); });
+      }).then(function () { window.voltaConversion('tasador'); msg(f, T('Te enviaremos el detalle y nos pondremos en contacto contigo.', "T'enviarem el detall i ens posarem en contacte amb tu.", 'We will send you the details and get in touch with you.')); }, function () { msg(f, FALLBACK, true); });
     });
   });
 })();
