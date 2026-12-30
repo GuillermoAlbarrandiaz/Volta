@@ -211,7 +211,7 @@ SIMG = {
  'temporada-hablemos': (490, 'Terraza con vistas a la Sagrada Família'),
  'corporativo-hablemos': (490, 'Piso amueblado con zona de trabajo, comedor y salón'),
  'alquilar-encontrarlo': (420, 'Salón de un piso señorial visto desde la puerta de entrada'),
- 'inicio-tasador': (292, 'Terraza con vistas a Barcelona y a la Sagrada Família'),
+ 'inicio-tasador': (292, 'Vista de una calle arbolada del Eixample con fachadas señoriales'),
  'valorar-tasador': (400, 'Balcones de hierro forjado en una fachada modernista'),
 }
 
