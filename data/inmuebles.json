@@ -2,7 +2,7 @@
  {
   "id": "piso-diseno-terraza-passeig-sant-joan",
   "carpeta": "sant-joan",
-  "fotos": 18,
+  "fotos": 22,
   "operacion": "alquiler",
   "modalidad": "Alquiler temporal",
   "estado": "disponible",
@@ -62,7 +62,11 @@
    "Pasillo",
    "Baño con ducha",
    "Baño completo",
-   "Lavadora"
+   "Lavadora",
+   "Vistas desde el balcón al Passeig de Sant Joan",
+   "Patio interior del edificio",
+   "Azotea con vistas a Barcelona",
+   "Vestíbulo del edificio con ascensor"
   ],
   "galeria": [
    2,
