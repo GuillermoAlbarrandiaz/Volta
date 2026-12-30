@@ -376,8 +376,7 @@ def compare():
     return f'''<div class="compare reveal">
   <div><h3>Gestión habitual de un alquiler</h3><ul>{''.join(f'<li>{x}</li>' for x in trad)}</ul>{compare_img()}</div>
   <div class="vol"><h3>Gestión integral <span>Volta</span></h3><ul>{''.join(f'<li>{x}</li>' for x in vol)}{''.join(f'<li class="plus">{x}</li>' for x in plus)}</ul></div>
-</div>
-<p class="compare-note">Muchas agencias hacen un trabajo excelente encontrando inquilino. Nuestra propuesta es distinta: seguimos a cargo de la vivienda después de la firma.</p>'''
+</div>'''
 
 def cta_band():
     return f'''<section class="section bg-dark" aria-labelledby="cta-h"><div class="wrap cta-band">
