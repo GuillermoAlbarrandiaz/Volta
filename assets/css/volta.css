@@ -697,3 +697,4 @@ p{color:#262626}
 .compare-img{flex:1 1 auto;margin:2rem 0 0;min-height:0}
 .compare-img img{display:block;width:100%;height:auto}
 @media(max-width:960px){div.compare-img{display:none}}
+.tasador .lead{margin-bottom:0}.tasador .tas-steps{margin-top:1.25rem}
