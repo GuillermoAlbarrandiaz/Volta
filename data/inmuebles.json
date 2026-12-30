@@ -84,27 +84,28 @@
   "modalidad": "Alquiler temporal",
   "estado": "disponible",
   "titulo": "Piso de 1 habitación junto a Plaça Catalunya",
-  "barrio": "Sant Pere, Santa Caterina i la Ribera",
+  "barrio": "El Gòtic",
   "distrito": "Ciutat Vella",
   "mapa": [
    41.3864,
    2.1737
   ],
-  "superficie": null,
+  "superficie": 70,
   "habitaciones": 1,
   "banos": "1",
-  "resumen": "A dos minutos a pie de Plaça Catalunya, con dormitorio doble independiente, balcón y vigas de madera. Amueblado y equipado.",
+  "resumen": "Piso de 70 m² a dos minutos a pie de Plaça Catalunya, con dormitorio doble independiente, balcón y vigas de madera. Amueblado y equipado.",
   "descripcion": [
-   "Apartamento con una habitación doble en pleno centro de Barcelona, en el Carrer Comtal, a dos minutos a pie de Plaça Catalunya. Una ubicación excepcional para disfrutar de la ciudad con todos los servicios y conexiones a pocos pasos.",
+   "Apartamento de 70 m² con una habitación doble en pleno centro de Barcelona, en el Carrer Comtal, a dos minutos a pie de Plaça Catalunya. Está en una primera planta exterior, en una finca con ascensor: una ubicación excepcional para disfrutar de la ciudad con todos los servicios y conexiones a pocos pasos.",
    "El salón, con techos altos y vigas de madera, se abre a un balcón con vistas a una calle tranquila del centro histórico. La distribución separa bien la zona de día del dormitorio, que es independiente y aporta privacidad y comodidad.",
-   "La cocina está totalmente equipada, con todos los electrodomésticos y menaje completo. El baño es completo, con plato de ducha. Cuenta con aire acondicionado e internet de alta velocidad, y la finca tiene ascensor.",
+   "La cocina está totalmente equipada, con todos los electrodomésticos, cafetera y menaje completo. El baño es completo, con plato de ducha. Cuenta con aire acondicionado, calefacción individual eléctrica e internet de alta velocidad.",
    "Está a pocos pasos de Portal de l'Àngel, Passeig de Gràcia, Rambla de Catalunya y el Barri Gòtic, rodeado de restaurantes, comercios, supermercados y gimnasios. Tiene metro, tren, FGC, autobuses y Aerobús muy cerca, con conexión directa al aeropuerto.",
-   "Pensado para una persona o una pareja que busca una estancia de media duración, con contrato de alquiler temporal de 1 a 11 meses. Se admiten mascotas con suplemento. El precio se ajusta a las fechas de entrada y salida; los suministros y la limpieza final no están incluidos."
+   "Pensado para una persona o una pareja (máximo dos personas) que busca una estancia de media duración, con contrato de alquiler temporal de 1 a 11 meses. Se admiten mascotas con suplemento. El precio se ajusta a las fechas de entrada y salida; los suministros y la limpieza final no están incluidos y la fianza es de un mes."
   ],
   "caracteristicas": [
+   "70 m²",
    "1 habitación doble independiente",
    "1 baño completo con ducha",
-   "Finca con ascensor",
+   "1.ª planta exterior con ascensor",
    "Balcón a la calle",
    "Techos altos con vigas de madera",
    "A 2 minutos de Plaça Catalunya",
@@ -113,8 +114,10 @@
   "equipamiento": [
    "Totalmente amueblado",
    "Cocina equipada con menaje completo",
+   "Cafetera",
    "Lavadora",
    "Aire acondicionado",
+   "Calefacción individual eléctrica",
    "Internet de alta velocidad",
    "Se admiten mascotas"
   ],
