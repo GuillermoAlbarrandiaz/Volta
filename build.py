@@ -357,7 +357,7 @@ def cta_band():
 # ───────────────────────── páginas ─────────────────────────
 def home():
     avail = [p for p in PROPS if p['estado'] == 'disponible']
-    big = next((p for p in avail if p['operacion'] == 'venta'), avail[0])
+    big = next((p for p in avail if p['id'] == 'piso-diseno-terraza-passeig-sant-joan'), avail[0])
     rest = [p for p in avail if p['id'] in ('piso-obra-nueva-poblenou-22', 'atico-terraza-eixample')]
     hero_alt = 'Salón con vigas de madera de un apartamento gestionado por Volta en el Gòtic'
     body = f'''
