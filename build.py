@@ -136,7 +136,7 @@ def page(path, title, desc, body, overlay=False, jsonld=None, image='/assets/img
 <meta name="theme-color" content="#1a1a1a">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/montserrat.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/assets/css/volta.css?v=1793900000">
+<link rel="stylesheet" href="/assets/css/volta.css?v=1794100000">
 {extra_head}{ld}{ads_head()}
 </head>
 <body>
@@ -362,12 +362,19 @@ PILLARS = [('Un único interlocutor para el inquilino', 'El inquilino se comunic
 def pillars():
     return '<div class="pillars">' + ''.join(f'<div class="pillar reveal{k}"><span class="n">0{i+1}</span><h3>{t}</h3><p>{d}</p></div>' for i, (t, d, k) in enumerate(PILLARS)) + '</div>'
 
+def compare_img():
+    # Hueco reservado bajo "Gestión habitual de un alquiler". Cuando exista assets/img/secciones/comparativa.webp se muestra aquí.
+    f = ROOT / 'assets/img/secciones/comparativa.webp'
+    if f.exists():
+        return '<figure class="compare-img"><img src="/assets/img/secciones/comparativa.webp" alt="" loading="lazy" decoding="async"></figure>'
+    return '<div class="compare-img" aria-hidden="true"></div>'
+
 def compare():
     trad = ['Comercialización', 'Visitas', 'Selección de inquilino', 'Formalización del contrato']
     vol = ['Comercialización', 'Selección de inquilinos', 'Formalización del contrato']
     plus = ['Atención al inquilino durante toda la estancia', 'Gestión de incidencias', 'Mantenimiento con equipo propio', 'Limpiezas', 'Check-in y check-out', 'Supervisión de la vivienda', 'Gestión continuada']
     return f'''<div class="compare reveal">
-  <div><h3>Gestión habitual de un alquiler</h3><ul>{''.join(f'<li>{x}</li>' for x in trad)}<li class="end">Habitualmente, la intervención termina con la firma</li></ul></div>
+  <div><h3>Gestión habitual de un alquiler</h3><ul>{''.join(f'<li>{x}</li>' for x in trad)}</ul>{compare_img()}</div>
   <div class="vol"><h3>Gestión integral <span>Volta</span></h3><ul>{''.join(f'<li>{x}</li>' for x in vol)}{''.join(f'<li class="plus">{x}</li>' for x in plus)}</ul></div>
 </div>
 <p class="compare-note">Muchas agencias hacen un trabajo excelente encontrando inquilino. Nuestra propuesta es distinta: seguimos a cargo de la vivienda después de la firma.</p>'''
