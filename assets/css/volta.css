@@ -678,3 +678,8 @@ p{color:#262626}
 .legal a{text-decoration:underline}
 @media (max-width:640px){.legal .tbl{font-size:.8rem}.legal .tbl th,.legal .tbl td{padding:.5rem .3rem}}
 .cookies p{text-align:left;-webkit-hyphens:manual;hyphens:manual}
+/* Imágenes bajo el título en secciones de dos columnas */
+.sec-img{margin:2.4rem 0 0;overflow:hidden;background:#e4e4e4}
+.sec-img img{display:block;width:100%;height:auto}
+.bg-orange .sec-img{background:rgba(255,255,255,.15)}
+@media(max-width:960px){.sec-img{margin:1.8rem 0 .4rem;aspect-ratio:16/9}.sec-img img{height:100%;object-fit:cover}}

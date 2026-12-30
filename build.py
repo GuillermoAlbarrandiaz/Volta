@@ -136,7 +136,7 @@ def page(path, title, desc, body, overlay=False, jsonld=None, image='/assets/img
 <meta name="theme-color" content="#1a1a1a">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/montserrat.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/assets/css/volta.css?v=1793300000">
+<link rel="stylesheet" href="/assets/css/volta.css?v=1793400000">
 {extra_head}{ld}{ads_head()}
 </head>
 <body>
@@ -192,10 +192,38 @@ def faq_ld(qas):
     return {"@context": "https://schema.org", "@type": "FAQPage",
             "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qas]}
 
-def faq_block(qas, title='Preguntas <em>frecuentes.</em>', eyebrow='Dudas habituales'):
+
+SIMG = {
+ 'nosotros-equipo': (740, 'Dos personas revisando los planos de una vivienda en la oficina'),
+ 'temporada-ley': (720, 'Firma de un contrato de alquiler con las llaves sobre la mesa'),
+ 'temporada-faq': (650, 'Balcón de un piso del Eixample con mesa y sillas'),
+ 'gestion-faq': (580, 'Salón luminoso con balcón en un piso señorial de Barcelona'),
+ 'temporada-que-hacemos': (550, 'Entrega de llaves en la puerta de una vivienda'),
+ 'temporada-dos-modelos': (520, 'Mesa de trabajo con documentación y portátil junto a un balcón'),
+ 'gestion-socio': (510, 'Propietarios revisando la información de su vivienda en una tableta'),
+ 'gestion-servicio': (480, 'Dormitorio preparado con toallas y llaves para la llegada del inquilino'),
+ 'corporativo-empresa': (430, 'Profesional con maleta entrando en un piso amueblado'),
+ 'corporativo-propietarios-empresas': (430, 'Escritorio de teletrabajo junto a un balcón en Barcelona'),
+ 'corporativo-faq': (430, 'Dormitorio de un piso amueblado con balcón a la calle'),
+ 'valorar-decision': (340, 'Fachadas de edificios señoriales en una calle arbolada del Eixample'),
+ 'comprar-hablemos': (490, 'Portal de madera de una finca señorial de Barcelona'),
+ 'vender-cuentanos': (490, 'Salón con suelo hidráulico y balcón abierto'),
+ 'temporada-hablemos': (490, 'Terraza con vistas a la Sagrada Família'),
+ 'corporativo-hablemos': (490, 'Piso amueblado con zona de trabajo, comedor y salón'),
+ 'alquilar-encontrarlo': (420, 'Salón de un piso señorial visto desde la puerta de entrada'),
+ 'inicio-tasador': (400, 'Terraza con vistas a Barcelona y a la Sagrada Família'),
+ 'valorar-tasador': (400, 'Balcones de hierro forjado en una fachada modernista'),
+}
+
+def simg(name):
+    if not name: return ''
+    h, alt = SIMG[name]
+    return f'<figure class="sec-img"><img src="/assets/img/secciones/{name}.webp" alt="{E(alt)}" loading="lazy" decoding="async" width="1050" height="{h}"></figure>'
+
+def faq_block(qas, title='Preguntas <em>frecuentes.</em>', eyebrow='Dudas habituales', img=None):
     items = ''.join(f'<details class="faq-item"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in qas)
     return f'''<section class="section" aria-labelledby="faq-h"><div class="wrap split">
-  <div><div class="eyebrow">{eyebrow}</div><h2 id="faq-h" class="display">{title}</h2></div>
+  <div><div class="eyebrow">{eyebrow}</div><h2 id="faq-h" class="display">{title}</h2>{simg(img)}</div>
   <div class="faq">{items}</div></div></section>'''
 
 # ───────────────────────── componentes ─────────────────────────
@@ -247,7 +275,7 @@ def contact_form(kind, button='Enviar', interests=None, inmueble=None, message_p
 
 BARRIOS = open(ROOT / 'data/barrios.html', encoding='utf-8').read()
 
-def tasador(heading_tag='h2'):
+def tasador(heading_tag='h2', img=None):
     return f'''<div class="tasador">
   <div class="reveal">
     <div class="eyebrow">Valora tu inmueble</div>
@@ -258,6 +286,7 @@ def tasador(heading_tag='h2'):
       <div><span class="emo" aria-hidden="true">⚖️</span><span class="t"><b>Regulación incluida</b>Impacto real de la Ley de Vivienda en Cataluña</span></div>
       <div><span class="emo" aria-hidden="true">📊</span><span class="t"><b>Venta y alquiler</b>Comparativa completa de opciones</span></div>
     </div>
+    {simg(img)}
   </div>
   <div class="tas-box reveal">
     <form class="form" data-tasador novalidate>
@@ -387,7 +416,7 @@ def home():
     <div class="api-badge"><img src="/assets/img/api-certificado.png" alt="API – Col·legis i associació d'agents immobiliaris (certificado) y AICAT – Agents immobiliaris de Catalunya" loading="lazy" width="1200" height="255"></div></div>
 </div></section>
 
-<section class="section bg-orange" id="valoracion" aria-label="Valoración de inmuebles"><div class="wrap">{tasador()}</div></section>
+<section class="section bg-orange" id="valoracion" aria-label="Valoración de inmuebles"><div class="wrap">{tasador(img='inicio-tasador')}</div></section>
 
 <section class="section" aria-labelledby="sv-h"><div class="wrap">
   <div class="eyebrow">Servicios</div><h2 id="sv-h" class="display">Tres formas de trabajar <em>con nosotros.</em></h2>
@@ -456,7 +485,7 @@ def catalog(op):
 </div></section>
 <section class="section bg-light"><div class="wrap split">
   <div><div class="eyebrow">{'Buscas algo concreto?' if is_rent else 'Tienes una vivienda en venta?'}</div><h2 class="display">{'Te ayudamos a <em>encontrarlo.</em>' if is_rent else 'Hablemos de <em>tu venta.</em>'}</h2>
-    <p class="lead" style="margin-top:1.4rem">{'No todas nuestras viviendas se publican. Dinos qué necesitas, para cuándo y para cuánto tiempo, y te proponemos opciones.' if is_rent else 'Valoramos tu vivienda, preparamos la comercialización y te acompañamos hasta la firma.'}</p></div>
+    <p class="lead" style="margin-top:1.4rem">{'No todas nuestras viviendas se publican. Dinos qué necesitas, para cuándo y para cuánto tiempo, y te proponemos opciones.' if is_rent else 'Valoramos tu vivienda, preparamos la comercialización y te acompañamos hasta la firma.'}</p>{simg('alquilar-encontrarlo' if is_rent else 'comprar-hablemos')}</div>
   <div>{contact_form('busqueda-alquiler' if is_rent else 'busqueda-compra', 'Enviar solicitud', message_ph='Zona, fechas, número de personas, presupuesto orientativo…' if is_rent else 'Zona, tipo de vivienda, si buscas comprar o vender…')}</div>
 </div></section>'''
     page(path, ('Pisos en alquiler temporal y corporativo en Barcelona' if is_rent else 'Pisos en venta en Barcelona') + ' | Volta BCN',
@@ -575,7 +604,7 @@ def gestion():
 <section class="section bg-orange"><div class="wrap split">
   <div><div class="eyebrow">Qué incluye</div><h2 class="display">Un servicio <em>completo.</em></h2>
     <p class="lead" style="margin-top:1.4rem">Adaptamos la gestión a cada vivienda y a cada propietario: alquiler temporal y corporativo, larga estancia, coliving o edificios completos.</p>
-    <p style="margin-top:1.4rem"><a class="link" href="/propietarios/alquiler-temporada/">Alquiler de temporada</a> &nbsp; <a class="link" href="/propietarios/alquiler-corporativo/">Alquiler corporativo</a></p></div>
+    <p style="margin-top:1.4rem"><a class="link" href="/propietarios/alquiler-temporada/">Alquiler de temporada</a> &nbsp; <a class="link" href="/propietarios/alquiler-corporativo/">Alquiler corporativo</a></p>{simg('gestion-servicio')}</div>
   <ul class="svc-list">{lis}</ul>
 </div></section>
 
@@ -583,10 +612,10 @@ def gestion():
 
 <section class="section bg-light"><div class="wrap split">
   <div><div class="eyebrow">Una relación a largo plazo</div><h2 class="display">Tu socio inmobiliario <em>de confianza.</em></h2>
-    <p class="lead" style="margin-top:1.4rem">Aunque el inquilino hable con nosotros, la relación con el propietario es la que más cuidamos. Queremos ser el equipo al que llamas para todo lo relacionado con tu vivienda, hoy y dentro de muchos años.</p></div>
+    <p class="lead" style="margin-top:1.4rem">Aunque el inquilino hable con nosotros, la relación con el propietario es la que más cuidamos. Queremos ser el equipo al que llamas para todo lo relacionado con tu vivienda, hoy y dentro de muchos años.</p>{simg('gestion-socio')}</div>
   <div id="solicitud">{contact_form('gestion-integral', 'Solicitar propuesta de gestión', interests=['Alquiler temporal', 'Alquiler corporativo', 'Larga estancia', 'Aún no lo sé'], message_ph='Barrio, metros, situación actual de la vivienda…')}</div>
 </div></section>
-{faq_block(FAQ_GESTION)}
+{faq_block(FAQ_GESTION, img='gestion-faq')}
 {testimonials_block()}'''
     page(path, 'Gestión integral de alquileres en Barcelona | Volta BCN',
          'Property management en Barcelona: el inquilino contacta con Volta y nuestro equipo propio de mantenimiento resuelve las incidencias. Tú delegas la gestión diaria.',
@@ -610,7 +639,7 @@ def vender():
 <section class="section bg-light"><div class="wrap"><div class="eyebrow">Operaciones</div><h2 class="display">Viviendas que hemos <em>comercializado.</em></h2>
   <div class="grid" style="margin-top:3rem">{''.join(card(p) for p in sold)}</div></div></section>
 <section class="section" id="solicitud"><div class="wrap split">
-  <div><div class="eyebrow">Hablemos</div><h2 class="display">Cuéntanos sobre <em>tu vivienda.</em></h2><p class="lead" style="margin-top:1.4rem">Te llamamos, vemos la vivienda contigo y te damos una valoración realista antes de empezar.</p></div>
+  <div><div class="eyebrow">Hablemos</div><h2 class="display">Cuéntanos sobre <em>tu vivienda.</em></h2><p class="lead" style="margin-top:1.4rem">Te llamamos, vemos la vivienda contigo y te damos una valoración realista antes de empezar.</p>{simg('vender-cuentanos')}</div>
   <div>{contact_form('vender', 'Solicitar valoración para vender', message_ph='Barrio, metros, estado de la vivienda, plazos…')}</div></div></section>'''
     page(path, 'Vender tu piso en Barcelona | Volta BCN', 'Vende tu vivienda en Barcelona con Volta: valoración, preparación, comercialización, visitas y acompañamiento hasta la firma.',
          body, jsonld=[ORG, breadcrumb_ld(('Vende tu propiedad', path))])
@@ -618,9 +647,9 @@ def vender():
 def valorar():
     path = '/propietarios/valorar/'
     body = f'''<section class="page-banner" role="img" aria-label="Vista de Barcelona desde el Park Güell" style="background-image:url(/assets/img/valorar.jpg)"><div class="wrap">{crumbs(('Propietarios', None), ('Valora tu inmueble', None))}</div></section>
-<section class="section bg-orange"><div class="wrap">{tasador('h1')}</div></section>
+<section class="section bg-orange"><div class="wrap">{tasador('h1', img='valorar-tasador')}</div></section>
 <section class="section bg-light"><div class="wrap split">
-  <div><div class="eyebrow">Vender o alquilar</div><h2 class="display">Una decisión <em>con datos.</em></h2></div>
+  <div><div class="eyebrow">Vender o alquilar</div><h2 class="display">Una decisión <em>con datos.</em></h2>{simg('valorar-decision')}</div>
   <div class="prose"><p>El valor de una vivienda en Barcelona cambia mucho de un barrio a otro, y la decisión entre vender o alquilar depende de más factores que el precio: el rendimiento neto del alquiler una vez descontados gastos e impuestos, el horizonte temporal del propietario y la situación concreta del inmueble.</p>
   <p>Por eso la estimación es solo el punto de partida. Después revisamos tu caso contigo y te explicamos, sin compromiso, qué opción tiene más sentido: vender, alquilar o delegar la gestión en Volta.</p></div></div></section>'''
     page(path, 'Cuánto vale tu piso en Barcelona? Valoración orientativa | Volta BCN',
@@ -634,7 +663,7 @@ def nosotros():
   <p class="lead" style="margin-top:1.4rem">Volta es una empresa especializada en gestión integral de propiedades, alquiler temporal, alquiler corporativo y comercialización inmobiliaria en Barcelona.</p></div>
   <div class="img" style="background-image:url(/assets/img/nosotros.jpg)" role="img" aria-label="Recinto modernista de Sant Pau y vistas de Barcelona hasta el Tibidabo"></div></section>
 <section class="section"><div class="wrap split">
-  <div><div class="eyebrow">Nuestro modelo</div><h2 class="display">Dos actividades, <em>un mismo equipo.</em></h2></div>
+  <div><div class="eyebrow">Nuestro modelo</div><h2 class="display">Dos actividades, <em>un mismo equipo.</em></h2>{simg('nosotros-equipo')}</div>
   <div class="prose">
     <h2 style="margin-top:0">Comercialización inmobiliaria</h2><p>Ayudamos a propietarios a comercializar sus inmuebles y a clientes a encontrar viviendas en alquiler o en compra.</p>
     <h2>Property management</h2><p>Nos encargamos de la gestión continua de las viviendas durante toda la estancia del inquilino, con un servicio personalizado tanto para el propietario como para el arrendatario. Es lo que nos diferencia: en lugar de terminar nuestro trabajo con la firma del contrato, seguimos a cargo de la vivienda.</p>
@@ -787,11 +816,11 @@ def landing(path, crumb, h1, lead, img, img_alt, sections, faq, form_kind, form_
   <div class="actions" style="margin-top:2rem"><a class="btn btn-primary" href="#solicitud">{cta}</a><a class="link" href="/propietarios/valorar/">Valorar mi vivienda</a></div></div>
   <div class="img" style="background-image:url({img})" role="img" aria-label="{E(img_alt)}"></div></section>
 {sections}
-{faq_block(faq)}
+{faq_block(faq, img=('temporada' if form_kind == 'alquiler-temporada' else 'corporativo') + '-faq')}
 <section class="section bg-light" id="solicitud"><div class="wrap split">
   <div><h2 class="display">Hablemos de <em>tu vivienda.</em></h2>
     <p class="lead" style="margin-top:1.4rem">Cuéntanos dónde está, cómo es y qué situación tiene ahora. Te llamamos y te explicamos qué opción tiene más sentido, sin compromiso.</p>
-    <p style="margin-top:1.4rem"><a class="link" href="/propietarios/gestion-integral/">Cómo funciona la gestión integral</a></p></div>
+    <p style="margin-top:1.4rem"><a class="link" href="/propietarios/gestion-integral/">Cómo funciona la gestión integral</a></p>{simg(('temporada' if form_kind == 'alquiler-temporada' else 'corporativo') + '-hablemos')}</div>
   <div>{contact_form(form_kind, 'Solicitar propuesta', interests=form_interests, message_ph='Barrio, metros, situación actual de la vivienda…')}</div>
 </div></section>
 {testimonials_block()}'''
@@ -799,14 +828,14 @@ def landing(path, crumb, h1, lead, img, img_alt, sections, faq, form_kind, form_
 
 def temporada():
     sections = f'''<section class="section"><div class="wrap split">
-  <div><h2 class="display">Qué cambia con la <em>Ley 11/2025.</em></h2></div>
+  <div><h2 class="display">Qué cambia con la <em>Ley 11/2025.</em></h2>{simg('temporada-ley')}</div>
   <div class="prose">
     <p>Desde el 1 de enero de 2026, Cataluña regula el alquiler de temporada. Los contratos por motivos de trabajo, estudios, atención médica o situaciones provisionales tienen que justificar su causa y, en las zonas de mercado tensionado, como Barcelona, quedan sujetos a los mismos límites de renta que la vivienda habitual.</p>
     <p>La ley deja fuera los arrendamientos de finalidad exclusivamente recreativa, vacacional o de ocio, que deben indicar esa finalidad y la residencia permanente del inquilino. Y no se aplica a las viviendas de uso turístico, que tienen su propia normativa.</p>
     <p>Para el propietario, esto significa que ya no basta con firmar un contrato de once meses: hay que elegir bien la modalidad, redactar el contrato con cuidado y conservar la documentación. Es justo lo que hacemos en Volta.</p>
   </div></div></section>
 <section class="section bg-orange"><div class="wrap split">
-  <div><h2 class="display">Dos modelos, <em>bien planteados.</em></h2></div>
+  <div><h2 class="display">Dos modelos, <em>bien planteados.</em></h2>{simg('temporada-dos-modelos')}</div>
   <div class="prose">
     <h3>Alquiler de temporada de más de 31 días</h3>
     <p>Estancias de media duración para personas que viven en otra ciudad o en otro país y pasan unos meses en Barcelona. Preparamos el contrato con la finalidad y la residencia permanente del inquilino bien recogidas.</p>
@@ -815,7 +844,7 @@ def temporada():
     <p>No gestionamos pisos turísticos. Si tu vivienda encaja mejor en una larga estancia o en una venta, también te lo diremos.</p>
   </div></div></section>
 <section class="section"><div class="wrap split">
-  <div><h2 class="display">Qué hacemos <em>por ti.</em></h2></div>
+  <div><h2 class="display">Qué hacemos <em>por ti.</em></h2>{simg('temporada-que-hacemos')}</div>
   <ul class="svc-list" style="color:inherit">
     <li>Análisis de tu vivienda y de la modalidad que mejor encaja</li>
     <li class="hl">Contratos de temporada redactados con la finalidad y la documentación necesarias</li>
@@ -835,14 +864,14 @@ def temporada():
 
 def corporativo():
     sections = f'''<section class="section"><div class="wrap split">
-  <div><h2 class="display">Una empresa al otro lado <em>del contrato.</em></h2></div>
+  <div><h2 class="display">Una empresa al otro lado <em>del contrato.</em></h2>{simg('corporativo-empresa')}</div>
   <div class="prose">
     <p>En el alquiler corporativo, el contrato se firma directamente con una empresa, que utiliza la vivienda para alojar a sus profesionales en Barcelona durante el tiempo que lo necesite: un proyecto, una incorporación o un traslado.</p>
     <p>Para el propietario, la contraparte es una compañía y no un particular, y los profesionales que se alojan buscan viviendas cuidadas, bien equipadas y listas para entrar a vivir. Para la empresa, Volta es un único interlocutor que resuelve cualquier necesidad de la vivienda durante toda la estancia.</p>
     <p>Hemos alojado a profesionales de multinacionales tecnológicas, consultoras, empresas de automoción, moda y gran consumo, y entidades deportivas de Barcelona.</p>
   </div></div></section>
 <section class="section bg-orange"><div class="wrap split">
-  <div><h2 class="display">Para propietarios <em>y para empresas.</em></h2></div>
+  <div><h2 class="display">Para propietarios <em>y para empresas.</em></h2>{simg('corporativo-propietarios-empresas')}</div>
   <div class="prose">
     <h3>Si tienes una vivienda</h3>
     <p>Valoramos si tu piso encaja en el alquiler corporativo, lo preparamos, buscamos la empresa, formalizamos el contrato y gestionamos toda la estancia con nuestro equipo de mantenimiento.</p>
