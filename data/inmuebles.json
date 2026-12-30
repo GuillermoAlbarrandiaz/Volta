@@ -1,5 +1,78 @@
 [
  {
+  "id": "piso-diseno-terraza-passeig-sant-joan",
+  "carpeta": "sant-joan",
+  "fotos": 18,
+  "operacion": "alquiler",
+  "modalidad": "Alquiler temporal",
+  "estado": "disponible",
+  "titulo": "Piso de diseño con terraza en Passeig de Sant Joan",
+  "barrio": "La Dreta de l'Eixample",
+  "distrito": "Eixample",
+  "mapa": [
+   41.3968,
+   2.1735
+  ],
+  "superficie": 95,
+  "habitaciones": 1,
+  "banos": "1",
+  "resumen": "Piso de diseño en finca de 2022, con terraza privada calefactada y balcón al Passeig de Sant Joan. Amueblado y totalmente equipado.",
+  "descripcion": [
+   "Piso de diseño de 95 m² en el Passeig de Sant Joan, junto a Consell de Cent, en La Dreta de l'Eixample. Forma parte de un edificio construido en 2022, con ascensor, y está en una cuarta planta exterior con orientación sur.",
+   "El salón comedor, amplio y luminoso, se abre a un balcón con vistas al paseo. La cocina está totalmente equipada, con horno, microondas, nevera, congelador, cafetera y menaje completo. El dormitorio es doble, con armario de dos puertas y cama con canapé abatible, y el baño es completo, con plato de ducha.",
+   "Uno de sus mayores atractivos es la terraza privada interior, con calefacción exterior, iluminación ambiental y zona de estar: un espacio tranquilo para disfrutar en cualquier época del año. Cuenta con aire acondicionado, calefacción individual eléctrica y lavadora.",
+   "Muy bien comunicado, a pocos minutos de Passeig de Gràcia y la Sagrada Família, con metro y autobús cerca y conexión directa con el aeropuerto.",
+   "Contrato de temporada, disponible del 23 de febrero al 23 de mayo de 2027. Máximo dos personas y se admiten mascotas. Los suministros y la limpieza final no están incluidos; fianza de un mes."
+  ],
+  "caracteristicas": [
+   "95 m²",
+   "1 dormitorio doble",
+   "1 baño completo con ducha",
+   "4.ª planta exterior con ascensor",
+   "Terraza privada con calefacción exterior",
+   "Balcón al Passeig de Sant Joan",
+   "Orientación sur",
+   "Edificio de 2022"
+  ],
+  "equipamiento": [
+   "Totalmente amueblado",
+   "Cocina equipada con menaje completo",
+   "Lavadora",
+   "Aire acondicionado",
+   "Calefacción individual eléctrica",
+   "Cama con canapé abatible",
+   "Se admiten mascotas"
+  ],
+  "planos": [],
+  "alts": [
+   "Terraza privada con calefacción exterior",
+   "Salón comedor",
+   "Salón con balcón al Passeig de Sant Joan",
+   "Salón",
+   "Comedor y salón",
+   "Sofá del salón",
+   "Cocina y comedor",
+   "Cocina equipada",
+   "Comedor",
+   "Zona de estar de la terraza",
+   "Pasillo con vistas a la terraza",
+   "Dormitorio",
+   "Dormitorio con armario",
+   "Cama con canapé abatible",
+   "Pasillo",
+   "Baño con ducha",
+   "Baño completo",
+   "Lavadora"
+  ],
+  "galeria": [
+   2,
+   0,
+   4,
+   7,
+   11
+  ]
+ },
+ {
   "id": "piso-1-habitacion-placa-catalunya",
   "carpeta": "comtal",
   "fotos": 14,
