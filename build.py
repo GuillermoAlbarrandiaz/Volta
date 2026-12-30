@@ -136,7 +136,7 @@ def page(path, title, desc, body, overlay=False, jsonld=None, image='/assets/img
 <meta name="theme-color" content="#1a1a1a">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/montserrat.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/assets/css/volta.css?v=1793800000">
+<link rel="stylesheet" href="/assets/css/volta.css?v=1793900000">
 {extra_head}{ld}{ads_head()}
 </head>
 <body>

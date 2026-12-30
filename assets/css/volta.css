@@ -683,7 +683,7 @@ p{color:#262626}
    Separación entre texto e imagen: 2.4rem (≈1 cm) */
 :is(.split,.tasador):has(>*>.sec-img){align-items:end}
 :is(.split,.tasador)>:has(>.sec-img){display:flex;flex-direction:column;justify-content:flex-end}
-.sec-img{margin:2.4rem 0 0}
+.sec-img{margin:2.8rem 0 0}
 :has(>.sec-img)>:has(+.sec-img){margin-bottom:0}
 .sec-img img{display:block;width:100%;height:auto}
 :is(.split,.tasador):has(.sec-img)>*>:last-child:not(.sec-img){margin-bottom:0}
