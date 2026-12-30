@@ -686,7 +686,7 @@ p{color:#262626}
    Las dos columnas se alinean por abajo: la imagen termina donde termina la columna derecha y el texto sube lo necesario.
    Separación entre texto e imagen: 2.4rem (≈1 cm) */
 :is(.split,.tasador):has(>*>.sec-img){align-items:end}
-:is(.split,.tasador)>:has(>.sec-img){display:flex;flex-direction:column;justify-content:flex-end}
+:is(.split,.tasador)>:has(>.sec-img){align-self:stretch;display:flex;flex-direction:column;justify-content:space-between}
 .sec-img{margin:2.8rem 0 0}
 :has(>.sec-img)>:has(+.sec-img){margin-bottom:0}
 .sec-img img{display:block;width:100%;height:auto}
