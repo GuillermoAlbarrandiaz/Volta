@@ -422,7 +422,7 @@ def home():
     <div class="api-badge"><img src="/assets/img/api-certificado.png" alt="API – Col·legis i associació d'agents immobiliaris (certificado) y AICAT – Agents immobiliaris de Catalunya" loading="lazy" width="1200" height="255"></div></div>
 </div></section>
 
-<section class="section bg-orange" id="valoracion" aria-label="Valoración de inmuebles"><div class="wrap">{tasador(img='inicio-tasador')}</div></section>
+<section class="section bg-orange" id="valoracion" aria-label="Valoración de inmuebles"><div class="wrap">{tasador()}</div></section>
 
 <section class="section" aria-labelledby="sv-h"><div class="wrap">
   <div class="eyebrow">Servicios</div><h2 id="sv-h" class="display">Tres formas de trabajar <em>con nosotros.</em></h2>
